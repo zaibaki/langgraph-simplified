@@ -5,6 +5,7 @@ from langgraph.graph.message import add_messages
 from src.state import State
 from src.nodes import chatbot
 from src.nodes import tool_node, route_tools
+from src.memory import memory
 
 
 
@@ -28,4 +29,4 @@ graph_builder.add_edge("tools", "chatbot")
 graph_builder.add_edge(START, "chatbot")
 graph_builder.add_node("chatbot", chatbot)
 graph_builder.add_node("tools", tool_node)
-graph = graph_builder.compile()
+graph = graph_builder.compile(checkpointer=memory)

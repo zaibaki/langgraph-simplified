@@ -2,7 +2,7 @@
 from src.graph import graph as graph
 
 def stream_graph_updates(user_input: str):
-    for event in graph.stream({"messages": [{"role": "user", "content": user_input}]}):
+    for event in graph.stream({"messages": [{"role": "user", "content": user_input}]},{"configurable": {"thread_id": "2"}},):
         for value in event.values():
             print("Assistant:", value["messages"][-1].content)
 
@@ -20,3 +20,4 @@ while True:
         print("User: " + user_input)
         stream_graph_updates(user_input)
         break
+
